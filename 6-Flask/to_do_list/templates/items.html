@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To_Do list</title>
+</head>
+<body>
+    <table border>
+        <tr>
+           <th>Id</th>
+           <th>Item</th> 
+           <th>Description</th>
+           <th colspan=2>
+               <form action="/items/new" method="GET">
+                  <button type="submit">Add Item</button>
+               </form>
+               
+            </th>
+        </tr>
+
+        {% for item in items%}
+        <tr id = item-{{item["id"]}}>
+            <td>{{item["id"]}}</td>
+            <td>{{item["name"]}}</td>
+            <td>{{item["description"]}}</td>
+            
+            <td>
+                <a href={{url_for("update_items", id=item["id"])}}>Edit</a>
+            </td>
+            <td>
+                <button type="button"
+                onclick="deleteItem({{item["id"]}})"
+                >
+                  delete
+                </button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <script>
+       async function deleteItem(id){
+           if (!confirm("Are you sure you want to delete this task?")) {
+                return;
+            }
+          const res = await fetch(`/delete/${id}`, {
+            method : "DELETE"
+          });
+           const result = await res.json();
+
+            if (res.ok) {
+                document.getElementById(`item-${id}`).remove();
+            } else {
+                alert(result.error);
+            }
+       }
+    </script>
+</body>
+</html>

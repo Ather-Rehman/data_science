@@ -1,0 +1,72 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Item</title>
+</head>
+<body>
+
+    <h1>Update Item</h1>
+
+    <form id="updateForm">
+
+        <label>Item Name:</label>
+        <br>
+
+        <input
+            type="text"
+            name="name"
+            id="name"
+            value="{{ item.name }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Description:</label>
+        <br>
+
+        <textarea name="description" id="description" required>{{ item.description }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('get_items', items=items) }}">Go Back</a>
+    <script>
+       const form = document.getElementById("updateForm");
+      
+
+       form.addEventListener("submit", async function(event){
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const description = document.getElementById("description").value;
+            const res = await fetch(
+                "{{url_for("update_items", id = item["id"])}}",
+                {
+                    method : "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body : JSON.stringify({
+                        name, 
+                        description
+                    })
+                }
+           );
+           const result = await res.json();
+           if(res.ok){
+              window.location.href = "/items"
+           }else{
+               alert(result.error);
+           }
+       })
+    </script>
+</body>
+
+</html>

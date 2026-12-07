@@ -1,0 +1,53 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Item</title>
+</head>
+<body>
+
+    <h1>Add Item</h1>
+
+    <form method="post" action="/items">
+        <label>Item id:</label>
+        <br>
+
+        <input
+            type="number"
+            name="id"
+            required
+        >
+
+        <br><br>
+
+        
+
+        <label>Item Name:</label>
+        <br>
+
+        <input
+            type="text"
+            name="name"
+            required
+        >
+
+        <br><br>
+
+        <label>Description:</label>
+        <br>
+
+        <textarea name="description" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Add item</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('get_items') }}">Go Back</a>
+
+</body>
+</html>

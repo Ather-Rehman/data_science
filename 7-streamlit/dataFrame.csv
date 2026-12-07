@@ -1,0 +1,6 @@
+id,name,department,salary,join_date,is_active
+101,Alice,Sales,72000.5,2022-01-15,True
+102,Bob,Engineering,95000.0,2021-06-01,True
+103,Charlie,HR,61000.75,2023-03-10,False
+104,Diana,Engineering,102000.0,2020-11-20,True
+105,Evan,Sales,,2024-02-05,True
